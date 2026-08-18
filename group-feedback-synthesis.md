@@ -1,8 +1,8 @@
 # Group Feedback Synthesis — Track 1 Day 18
 
-**Team Members:**  
-- Nguyễn Quang Huy (MHV: 2A202601873)  
-- Lăng Thị Phương Huế (MHV: 2A202601915)  
+**Team Members:**
+- Nguyễn Quang Huy (MHV: 2A202601873)
+- Lăng Thị Phương Huế (MHV: 2A202601915)
 
 ---
 

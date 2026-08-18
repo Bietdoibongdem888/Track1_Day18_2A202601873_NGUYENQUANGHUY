@@ -1,6 +1,6 @@
 # Prototype Access & Running Guide
 
-**Lab:** Track 1 Day 18 — Multiple Prototypes — Human–AI Design  
+**Lab:** Track 1 Day 18 — Multiple Prototypes — Human–AI Design
 **Project:** VLearn AI Study Assistant (Smart Lecture Notes & Learning Companion)
 
 ---

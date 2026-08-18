@@ -11,31 +11,47 @@
 - **Lăng Thị Phương Huế** — MHV: `2A202601915` (Chịu trách nhiệm chính Option B + Thiết kế tương tác Human–AI + Thử nghiệm)
 - **Option C:** Đồng phát triển và chịu trách nhiệm chung bởi cả hai thành viên.
 
-**Case:** VLearn AI Study Assistant — Smart Lecture Notes & Learning Companion (*Chuyên đề Hệ phân tán: Raft vs. Paxos Consensus Algorithms*).
+### Phân định Rõ ràng về Case & Bối cảnh
+- **VLearn Lab Case (Gốc từ Day 17):** `Case B — AI Notes: Personal Learning Notes`
+- **Product/Prototype Concept:** `VLearn AI Study Assistant — Smart Lecture Notes & Learning Companion`
+- **Synthetic Prototype Content Fixture:** `Distributed Systems — Raft vs. Paxos Consensus Algorithms` (Nội dung bài giảng mẫu để thử nghiệm tương tác A/B/C)
+- **Authoritative Day 17 Repository:** [`Bietdoibongdem888/K3-Track1-DAY17-2A202601873-NguyenQuangHuy`](https://github.com/Bietdoibongdem888/K3-Track1-DAY17-2A202601873-NguyenQuangHuy)
 
 ---
 
-## 2. Hypothesis Problem Statement
+## 2. Day 17 Evidence Continuity & Hypothesis Problem
 
-> **Khi** chuẩn bị bài ôn tập cho các môn học kỹ thuật phức tạp (Distributed Systems),<br>
-> **người học (sinh viên VLearn)** gặp khó khăn trong việc tổng hợp khái niệm chính và tự tạo bộ thẻ ghi nhớ (flashcards)<br>
-> **vì** nội dung bài giảng dài, nặng thuật ngữ và lo ngại AI tạo thông tin sai lệch (hallucination) mà không có nguồn đối chiếu,<br>
-> **dẫn đến** tốn 3+ giờ dò soát thủ công hoặc nguy cơ học thuộc nội dung AI tạo sai.
+### Day 17 Source-Documented Evidence
+Từ 2 cuộc phỏng vấn thực tế tại Day 17 (`README.md`, `interview/note.md`), nhóm trích xuất được các sự kiện và phát biểu nguyên văn:
+- **Learner A (Coursera - Laptop):** Dùng điện thoại chụp 8 ảnh slide màn hình để lưu nhanh công thức toán; ảnh lưu lẫn với ảnh đi chơi cá nhân; khi làm bài tập tối Chủ nhật phải mất **5 phút** lướt tìm mỏi mắt; gặp phần khó tua video 3 lần không hiểu nên bỏ qua luôn không ghi chép.
+  > Exact Quote: *"Mình lười gõ lại công thức toán lắm, nên lấy điện thoại chụp cho nhanh. Nhưng mà chụp xong để trong album ảnh chung với ảnh đi chơi, giờ muốn tìm lại để làm bài tập thì phải lướt tìm mỏi mắt."*
+- **Learner B (VLearn - iPad):** Dùng Split-screen (Safari + GoodNotes) và bút Apple Pencil viết tay; tối nào cũng mở GoodNotes lướt qua từ vựng; màn hình chia đôi bị quá nhỏ khi xem bản đồ lớn nên phải liên tục tắt/bật split-screen phóng to rất lách cách.
+  > Exact Quote: *"Vừa đọc vừa viết tay giúp mình nhớ từ vựng lâu hơn và tập trung hơn gõ phím rất nhiều. Nhưng màn hình iPad chia đôi bị nhỏ quá, mỗi lần muốn xem bản đồ hay bảng số liệu lớn là mình lại phải tắt split-screen đi phóng to lên rồi mới mở lại."*
+
+### Evidence Tension (Sắc thái đối lập trong bằng chứng)
+- Learner A trải qua nỗi đau chủ yếu ở khâu **phân tán và mất thời gian truy xuất lại** (retrieval & fragmentation pain).
+- Learner B có thói quen ôn tập rất kỷ luật hàng đêm, nhưng trải qua nỗi đau ở khâu **không gian màn hình nhỏ và thao tác chuyển đổi ứng dụng** (interaction & context-switching friction).
+- Điều này củng cố việc nhóm xây dựng 3 phương án A/B/C với các mức độ can thiệp AI khác nhau để phục vụ các nhóm thói quen học tập khác nhau.
+
+### Hypothesis Problem Statement (Chuẩn hóa từ Pain Hypothesis B của Day 17)
+
+> **Khi** tự học một bài học trực tuyến mới hoặc dùng lại tài liệu bài học cũ để làm bài tập / ôn thi,<br>
+> **người học trực tuyến chủ động (Active Learner)** gặp khó khăn trong việc tìm kiếm, xâu chuỗi và ôn tập lại các kiến thức cốt lõi và câu hỏi phát sinh<br>
+> **vì** các ghi chú viết vội và ảnh chụp màn hình bị lưu trữ phân tán, lộn xộn trong thiết bị và mất đi ngữ cảnh bài học gốc,<br>
+> **dẫn đến** tốn nhiều thời gian tra cứu khi làm bài tập hoặc bỏ xó tài liệu không bao giờ xem lại.
 
 ### Five Problem Components
-- **User:** Sinh viên đại học / học viên VLearn ngành CNTT/Kỹ thuật.
-- **Situation:** Chuẩn bị ôn thi giữa kỳ môn Hệ phân tán (2 ngày trước ngày thi) từ transcript bài giảng 90 phút.
-- **Job:** Tổng hợp 3-4 ý chính và tối thiểu 2 flashcards đã được kiểm chứng nguồn gốc bài giảng.
-- **Barrier:** Khối lượng bài giảng dài, thuật ngữ trừu tượng, sợ AI bịa đặt khái niệm thiếu căn cứ.
-- **Consequence:** Mất 3+ giờ dò soát thủ công hoặc học thuộc kiến thức sai trong kỳ thi.
-
-### Evidence Initially Supporting the Hypothesis
-- Sinh viên chuyên ngành thường phải đọc đi đọc lại bản ghi âm hoặc slide để tự soạn đề cương vì các công cụ tóm tắt thông thường không dẫn chứng câu văn gốc.
-- Sinh viên có tâm lý e ngại AI đưa ra các định nghĩa nghe có vẻ đúng nhưng sai lệch trong các điều kiện biên của thuật toán.
+- **User:** Active Online Learner — Học viên trực tuyến chủ động ghi chép, chụp màn hình, lưu dấu vết học tập.
+- **Situation:** Đang tự học bài giảng trực tuyến hoặc ôn tập chuẩn bị làm bài tập / bài thi.
+- **Job:** Lưu lại và dễ dàng truy xuất các ý chính, công thức và thắc mắc chưa hiểu (learning traces) kèm ngữ cảnh bài giảng để ôn tập hiệu quả.
+- **Barrier:** Ghi chú/ảnh chụp bị phân tán ở nhiều ứng dụng, lộn xộn, thiếu liên kết ngữ cảnh bài giảng gốc.
+- **Consequence:** Mất 5+ phút lục lọi tìm kiếm, nản lòng bỏ cuộc hoặc bỏ xó kiến thức đã lưu.
 
 ### Still Unproven
-- Liệu người học sẵn sàng bỏ thêm bao nhiêu thời gian để tự kiểm tra nguồn đối chiếu so với việc chấp nhận kết quả AI nhanh chóng?
-- Mức độ tin cậy của sinh viên có duy trì ổn định sau khi sử dụng công cụ qua nhiều kỳ học hay không?
+- Liệu người học có duy trì thói quen rà soát và xác nhận bản ghi chú do AI tạo ra ngay sau buổi học khi đang mệt mỏi về nhận thức (cognitive fatigue)?
+- Mức độ tin cậy của sinh viên đối với các trích dẫn đối chiếu (grounded citations) của AI khi gặp bài toán phức tạp.
+- Người học sẵn sàng đánh đổi bao nhiêu phần trăm quyền kiểm soát thủ công để lấy sự tiện lợi của AI tự động.
+- Liệu hành vi quan sát trên 2 người học Day 17 có phản ánh đúng cho toàn bộ cộng đồng người học trực tuyến hay không.
 
 ---
 

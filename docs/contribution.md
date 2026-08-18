@@ -1,7 +1,7 @@
 # Team Contribution & Responsibility Matrix
 
-**Track:** Track 1 — Day 18: Multiple Prototypes — Human–AI Design  
-**Team Size:** 2 Members  
+**Track:** Track 1 — Day 18: Multiple Prototypes — Human–AI Design
+**Team Size:** 2 Members
 
 ---
 

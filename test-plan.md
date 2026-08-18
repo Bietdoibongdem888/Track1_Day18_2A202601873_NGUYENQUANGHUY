@@ -1,24 +1,25 @@
 # Prototype Test Plan & Facilitation Protocol
 
-**Lab:** Track 1 Day 18 — Multiple Prototypes — Human–AI Design  
-**Facilitators:** Nguyễn Quang Huy (2A202601873) & Lăng Thị Phương Huế (2A202601915)  
-**Target Participants:** Sinh viên đang theo học các môn kỹ thuật / CNTT có nhu cầu ôn tập tài liệu bài giảng.
+**Lab:** Track 1 Day 18 — Multiple Prototypes — Human–AI Design
+**Case Continuity:** `Case B — AI Notes: Personal Learning Notes` (Day 17)
+**Facilitators:** Nguyễn Quang Huy (`2A202601873`) & Lăng Thị Phương Huế (`2A202601915`)
+**Target Participants:** Active Online Learners (Học viên trực tuyến chủ động ghi chép, chụp màn hình, lưu tài liệu bài giảng).
 
 ---
 
 ## 1. Relevant-Context Warm-up Question (Tối đa 2 phút)
 
-> *"Gần đây khi ôn tập các môn học có bài giảng dài và nhiều thuật ngữ phức tạp, bạn thường làm cách nào để chắt lọc kiến thức cốt lõi và tự tạo câu hỏi ôn thi? Bạn đã từng gặp khó khăn gì khi dùng công cụ AI để làm việc này chưa?"*
+> *"Gần đây khi tự học các bài học trực tuyến có nội dung dài và phức tạp, bạn thường lưu giữ lại các ý chính, công thức hoặc câu hỏi phát sinh bằng cách nào? Khi cần tìm lại các thông tin đó để làm bài tập hay ôn tập, bạn đã từng gặp khó khăn gì chưa?"*
 
-*Mục đích:* Kích hoạt trải nghiệm thực tế của tester mà không định hướng vào bất kỳ giao diện hay tính năng cụ thể nào.
+*Mục đích:* Kích hoạt trải nghiệm thực tế của tester về nỗi đau lưu trữ và truy xuất dấu vết học tập (learning traces) mà không định hướng vào bất kỳ giao diện hay giải pháp AI cụ thể nào.
 
 ---
 
 ## 2. Outcome-Based Task (Nhiệm vụ kiểm thử hướng kết quả)
 
-> **Tình huống & Nhiệm vụ cho Tester:**  
-> *"Giả sử bạn chỉ còn 2 ngày nữa là bước vào kỳ thi giữa kỳ môn Hệ phân tán. Bạn có bản ghi transcript bài giảng về Thuật toán đồng thuận Raft.  
-> Hãy trải nghiệm lần lượt từng phương án (Option A, Option B, Option C) để tạo ra một bộ ghi chú tóm tắt gồm 3-4 ý chính và tối thiểu 2 thẻ flashcard ôn tập mà bạn cảm thấy tin cậy và chính xác nhất để đi thi."*
+> **Tình huống & Nhiệm vụ cho Tester:**
+> *"Giả sử bạn đang ôn tập một bài giảng kỹ thuật phức tạp (ví dụ bài giảng về Thuật toán đồng thuận Raft vs. Paxos).
+> Hãy trải nghiệm lần lượt từng phương án (Option A, Option B, Option C) để tạo ra một bộ ghi chú tóm tắt gồm 3-4 ý chính và tối thiểu 2 thẻ flashcard ôn tập mà bạn cảm thấy tin cậy, chính xác và dễ dàng đối chiếu lại nguồn bài giảng nhất."*
 
 > [!NOTE]
 > Tuyệt đối không mô tả thao tác bấm nút ("Hãy mở tab B rồi bấm nút Generate"). Tester dùng cùng một nhiệm vụ cho cả 3 phương án A/B/C.
@@ -38,7 +39,7 @@
 ## 4. Facilitation Script (Kịch bản dẫn dắt trung lập)
 
 ### Lời mở đầu
-> *"Chào bạn, hôm nay nhóm mình đang thử nghiệm ba cách thiết kế tương tác khác nhau giữa người học và AI cho trợ lý học tập VLearn. Buổi thử nghiệm này không nhằm đánh giá bạn, mà là để đánh giá các thiết kế của nhóm.  
+> *"Chào bạn, hôm nay nhóm mình đang thử nghiệm ba cách thiết kế tương tác khác nhau giữa người học và AI cho trợ lý học tập VLearn AI Notes. Buổi thử nghiệm này không nhằm đánh giá bạn, mà là để đánh giá các thiết kế của nhóm.
 > Không có câu trả lời nào là đúng hay sai. Bạn hãy tự do thao tác trên màn hình và vui lòng **nói to suy nghĩ của mình (think-aloud)** trong suốt quá trình sử dụng. Mình sẽ quan sát và cố gắng không can thiệp hay hướng dẫn thao tác."*
 
 ### Câu ứng cứu trung lập (Rescue Lines)
@@ -48,9 +49,9 @@
 - *"Điều gì trên màn hình khiến bạn đang phân vân?"*
 
 > [!WARNING]
-> **Cấm sử dụng các câu hỏi dẫn dắt (Leading Questions):**  
-> ❌ *"Bạn có thấy AI này thông minh không?"*  
-> ❌ *"Phương án B có phải là xịn nhất không?"*  
+> **Cấm sử dụng các câu hỏi dẫn dắt (Leading Questions):**
+> ❌ *"Bạn có thấy AI này thông minh không?"*
+> ❌ *"Phương án B có phải là xịn nhất không?"*
 > ❌ *"Bạn có thích tính năng đối chiếu nguồn này không?"*
 
 ---

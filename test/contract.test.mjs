@@ -55,13 +55,17 @@ describe('Track 1 Day 18 — Submission & Prototype Verification Suite', () => {
     assert.doesNotMatch(readmeContent, /John Doe|Lorem ipsum|MHV_HoVaTen/i, 'README must not contain placeholder names');
   });
 
-  test('3. Hypothesis Problem Statement 5 Components', () => {
+  test('3. Day 17 Source Continuity & Hypothesis Problem 5 Components', () => {
     const designSheet = fs.readFileSync(path.join(rootDir, 'three-option-design-sheet.md'), 'utf-8');
+    assert.match(designSheet, /Case B — AI Notes/i, 'Must reference Case B AI Notes');
+    assert.match(designSheet, /Bietdoibongdem888\/K3-Track1-DAY17-2A202601873-NguyenQuangHuy/, 'Must cite Day 17 source repo');
     assert.match(designSheet, /User:/, 'Must define User');
     assert.match(designSheet, /Situation:/, 'Must define Situation');
     assert.match(designSheet, /Job:/, 'Must define Job');
     assert.match(designSheet, /Barrier:/, 'Must define Barrier');
     assert.match(designSheet, /Consequence:/, 'Must define Consequence');
+    assert.match(designSheet, /Learner A/i, 'Must contain Learner A evidence');
+    assert.match(designSheet, /Learner B/i, 'Must contain Learner B evidence');
     assert.match(designSheet, /Still Unproven/i, 'Must include Still Unproven section');
   });
 
@@ -123,7 +127,7 @@ describe('Track 1 Day 18 — Submission & Prototype Verification Suite', () => {
     }
   });
 
-  test('7. No Fake Evidence Policy Compliance', () => {
+  test('7. No Fake Evidence Policy Compliance for Day 18 Testing', () => {
     const feedbackHuy = fs.readFileSync(path.join(rootDir, 'prototype-feedback-note.md'), 'utf-8');
     const feedbackHue = fs.readFileSync(path.join(rootDir, 'docs/feedback-hue.md'), 'utf-8');
     const synthesis = fs.readFileSync(path.join(rootDir, 'group-feedback-synthesis.md'), 'utf-8');
