@@ -22,6 +22,7 @@ describe('Track 1 Day 18 — Submission & Prototype Verification Suite', () => {
       'docs/contribution.md',
       'docs/gate-audit.md',
       'docs/feedback-hue.md',
+      'docs/feedback-tester3.md',
       'docs/ai-support-log-hue.md',
       'package.json',
       'tsconfig.json',
@@ -130,11 +131,33 @@ describe('Track 1 Day 18 — Submission & Prototype Verification Suite', () => {
   test('7. No Fake Evidence Policy Compliance for Day 18 Testing', () => {
     const feedbackHuy = fs.readFileSync(path.join(rootDir, 'prototype-feedback-note.md'), 'utf-8');
     const feedbackHue = fs.readFileSync(path.join(rootDir, 'docs/feedback-hue.md'), 'utf-8');
+    const feedbackTester3 = fs.readFileSync(path.join(rootDir, 'docs/feedback-tester3.md'), 'utf-8');
     const synthesis = fs.readFileSync(path.join(rootDir, 'group-feedback-synthesis.md'), 'utf-8');
 
-    assert.match(feedbackHuy, /REAL TESTER EVIDENCE REQUIRED|NOT ESTABLISHED/i, 'Feedback Huy must respect research boundary');
-    assert.match(feedbackHue, /REAL TESTER EVIDENCE REQUIRED|NOT ESTABLISHED/i, 'Feedback Hue must respect research boundary');
-    assert.match(synthesis, /BLOCKED — THREE INDEPENDENT TESTER SESSIONS REQUIRED/i, 'Synthesis must indicate blocked on real tester sessions');
+    // Verify all 3 real participant sessions are recorded with verified student IDs
+    assert.match(feedbackHuy, /Cao Các Tường/i, 'Feedback Huy must record verified participant Cao Các Tường');
+    assert.match(feedbackHuy, /2A202601236/, 'Feedback Huy must contain Student ID 2A202601236');
+    assert.match(feedbackHue, /Đinh Lê Quỳnh Phương/i, 'Feedback Hue must record verified participant Đinh Lê Quỳnh Phương');
+    assert.match(feedbackHue, /2A202601865/, 'Feedback Hue must contain Student ID 2A202601865');
+    assert.match(feedbackTester3, /Đặng Đức Hòa/i, 'Feedback Tester 3 must record verified participant Đặng Đức Hòa');
+    assert.match(feedbackTester3, /2A202601351/, 'Feedback Tester 3 must contain Student ID 2A202601351');
+
+    // Synthesis must contain verified multi-session matrix and trace to ONE NEXT CHANGE
+    assert.match(synthesis, /Cao Các Tường/i, 'Synthesis must include Session 1');
+    assert.match(synthesis, /Đinh Lê Quỳnh Phương/i, 'Synthesis must include Session 2');
+    assert.match(synthesis, /Đặng Đức Hòa/i, 'Synthesis must include Session 3');
+    assert.match(synthesis, /ONE NEXT CHANGE/i, 'Synthesis must define ONE NEXT CHANGE');
+
+    // Must not contain fake persona names
+    assert.doesNotMatch(synthesis, /John Doe|Lorem ipsum|Persona X/i, 'Must not contain fake persona names');
+  });
+
+  test('8. Option B Per-Suggestion Compact Diff Contract & Human Agency', () => {
+    const optionBContent = fs.readFileSync(path.join(rootDir, 'src/components/OptionB_CoCreate.tsx'), 'utf-8');
+    assert.match(optionBContent, /compact-diff-preview-box|Compact Diff/i, 'Option B must implement compact diff preview');
+    assert.match(optionBContent, /handleToggleNoteInclude|checkbox-pill/i, 'Option B must preserve granular approval');
+    assert.match(optionBContent, /handleStartEditNote|inline-edit-box/i, 'Option B must preserve inline editing');
+    assert.match(optionBContent, /handleRejectNote/i, 'Option B must preserve rejection affordance');
   });
 
 });

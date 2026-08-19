@@ -4,11 +4,11 @@
 
 **Họ và tên:** Nguyễn Quang Huy<br>
 **Mã học viên (MHV):** `2A202601873`<br>
-**Vai trò chính:** Primary Owner Option A, Shared Prototype Architecture & Technical Integration
+**Vai trò chính:** Primary Owner Option A, Shared Prototype Architecture, Technical Integration & Session 1 Facilitator
 
 ### Thành viên nhóm (Team of 2 Members)
-- **Nguyễn Quang Huy** — MHV: `2A202601873` (Chịu trách nhiệm chính Option A + Kiến trúc chung + Tích hợp kỹ thuật)
-- **Lăng Thị Phương Huế** — MHV: `2A202601915` (Chịu trách nhiệm chính Option B + Thiết kế tương tác Human–AI + Thử nghiệm)
+- **Nguyễn Quang Huy** — MHV: `2A202601873` (Chịu trách nhiệm chính Option A + Kiến trúc chung + Tích hợp kỹ thuật + Facilitator Session 1)
+- **Lăng Thị Phương Huế** — MHV: `2A202601915` (Chịu trách nhiệm chính Option B + Thiết kế tương tác Human–AI + Facilitator Session 2)
 - **Option C:** Đồng phát triển và chịu trách nhiệm chung bởi cả hai thành viên.
 
 ### Phân định Rõ ràng về Case & Bối cảnh
@@ -28,11 +28,6 @@ Từ 2 cuộc phỏng vấn thực tế tại Day 17 (`README.md`, `interview/no
 - **Learner B (VLearn - iPad):** Dùng Split-screen (Safari + GoodNotes) và bút Apple Pencil viết tay; tối nào cũng mở GoodNotes lướt qua từ vựng; màn hình chia đôi bị quá nhỏ khi xem bản đồ lớn nên phải liên tục tắt/bật split-screen phóng to rất lách cách.
   > Exact Quote: *"Vừa đọc vừa viết tay giúp mình nhớ từ vựng lâu hơn và tập trung hơn gõ phím rất nhiều. Nhưng màn hình iPad chia đôi bị nhỏ quá, mỗi lần muốn xem bản đồ hay bảng số liệu lớn là mình lại phải tắt split-screen đi phóng to lên rồi mới mở lại."*
 
-### Evidence Tension (Sắc thái đối lập trong bằng chứng)
-- Learner A trải qua nỗi đau chủ yếu ở khâu **phân tán và mất thời gian truy xuất lại** (retrieval & fragmentation pain).
-- Learner B có thói quen ôn tập rất kỷ luật hàng đêm, nhưng trải qua nỗi đau ở khâu **không gian màn hình nhỏ và thao tác chuyển đổi ứng dụng** (interaction & context-switching friction).
-- Điều này củng cố việc nhóm xây dựng 3 phương án A/B/C với các mức độ can thiệp AI khác nhau để phục vụ các nhóm thói quen học tập khác nhau.
-
 ### Hypothesis Problem Statement (Chuẩn hóa từ Pain Hypothesis B của Day 17)
 
 > **Khi** tự học một bài học trực tuyến mới hoặc dùng lại tài liệu bài học cũ để làm bài tập / ôn thi,<br>
@@ -47,12 +42,6 @@ Từ 2 cuộc phỏng vấn thực tế tại Day 17 (`README.md`, `interview/no
 - **Barrier:** Ghi chú/ảnh chụp bị phân tán ở nhiều ứng dụng, lộn xộn, thiếu liên kết ngữ cảnh bài giảng gốc.
 - **Consequence:** Mất 5+ phút lục lọi tìm kiếm, nản lòng bỏ cuộc hoặc bỏ xó kiến thức đã lưu.
 
-### Still Unproven
-- Liệu người học có duy trì thói quen rà soát và xác nhận bản ghi chú do AI tạo ra ngay sau buổi học khi đang mệt mỏi về nhận thức (cognitive fatigue)?
-- Mức độ tin cậy của sinh viên đối với các trích dẫn đối chiếu (grounded citations) của AI khi gặp bài toán phức tạp.
-- Người học sẵn sàng đánh đổi bao nhiêu phần trăm quyền kiểm soát thủ công để lấy sự tiện lợi của AI tự động.
-- Liệu hành vi quan sát trên 2 người học Day 17 có phản ánh đúng cho toàn bộ cộng đồng người học trực tuyến hay không.
-
 ---
 
 ## 3. Three Solution Options (70% Shared Shell)
@@ -62,46 +51,47 @@ Cả 3 phương án đều dùng chung 100% bối cảnh, nhiệm vụ và bộ 
 | Phương án | Cơ chế giải pháp (Solution Mechanism) | Mức độ tự chủ AI (AI Agency) | Đánh đổi chính (Main Trade-off) |
 |---|---|---|---|
 | **Option A: User-Led Manual Assist**<br>*(Owner: Nguyễn Quang Huy)* | Người học tự duyệt phân đoạn bài giảng, tự gõ ghi chú và chỉ gọi AI hỗ trợ tóm tắt hoặc tạo flashcard khi bấm nút cho đoạn cụ thể. | `ASK / DON'T ACT`<br>(AI thụ động, chỉ chạy khi được yêu cầu rõ ràng) | Kiểm soát tối đa, loại bỏ hoàn toàn nội dung không mong muốn ↔ Tốn nhiều công sức thao tác thủ công. |
-| **Option B: Human + AI Co-Creation**<br>*(Owner: Lăng Thị Phương Huế)* | AI tự động đề xuất bản thảo ban đầu nhưng gắn chip dẫn nguồn (§1.1, §2.3) và điểm tin cậy (Certainty Score); người học cùng AI rà soát, lọc ý và prompt bổ sung. | `ACT to suggest / ASK before committing`<br>(AI gợi ý sẵn, người duyệt trước khi chốt) | Cân bằng tốc độ cao và độ tin cậy trích xuất ↔ Đòi hỏi người học phải tập trung rà soát từng dòng. |
-| **Option C: Autonomous AI Study Kit**<br>*(Joint Ownership: Huy & Huế)* | AI tự động phân tích và tạo trọn gói bộ tóm tắt + flashcard ngay khi mở bài học, đi kèm Bảng kiểm toán Diff Log và nút 1-Click Rollback về bản gốc. | `ACT`<br>(AI chủ động khởi tạo toàn bộ tài liệu) | Tốc độ tức thì, không tốn công gõ ↔ Rủi ro thiên kiến tự động hóa (Automation bias) nếu lười kiểm tra diffs. |
+| **Option B: Human + AI Co-Creation**<br>*(Owner: Lăng Thị Phương Huế)* | AI tự động đề xuất bản thảo ban đầu nhưng gắn chip dẫn nguồn (§1.1, §2.3) và điểm tin cậy; người học cùng AI rà soát, lọc ý và duyệt từng mục trước khi đưa vào bài. | `ACT to suggest / ASK before committing`<br>(AI gợi ý sẵn, người duyệt trước khi chốt) | Cân bằng tốc độ cao và độ tin cậy trích xuất ↔ Đòi hỏi người học phải tập trung rà soát từng dòng. |
+| **Option C: Autonomous AI Study Kit**<br>*(Joint Ownership: Huy & Huế)* | AI tự động phân tích và tạo trọn gói bộ tóm tắt + flashcard ngay khi mở bài học, đi kèm Bảng kiểm toán Diff Audit và nút 1-Click Rollback về bản gốc. | `ACT`<br>(AI chủ động khởi tạo toàn bộ tài liệu) | Tốc độ tức thì, không tốn công gõ ↔ Rủi ro thiên kiến tự động hóa (Automation bias) nếu lười kiểm tra diffs. |
 
 ---
 
-## 4. Đóng góp của tôi trong nhóm (Contribution of Nguyễn Quang Huy)
+## 4. Kết quả Kiểm thử Người dùng Thực tế (Real User Testing & Empirical Synthesis)
 
-- **Chịu trách nhiệm chính Option A:** Thiết kế luồng làm việc User-Led, xây dựng component duyệt bài giảng theo phân đoạn và cơ chế gọi trợ lý AI theo yêu cầu (On-demand).
-- **Thiết kế Kiến trúc Prototype chung:** Xây dựng ứng dụng Vite + React + TypeScript, cấu trúc 70% Shared Shell, thiết kế hệ thống CSS Dark Glassmorphism đạt chuẩn WCAG 2.1 AA.
-- **Cài đặt cơ chế Reset toàn cục:** Lập trình nút **🔄 Reset Scenario** ở Header giúp xóa sạch dữ liệu phiên trước và đưa kịch bản về trạng thái ban đầu để kiểm thử công bằng.
-- **Đồng phát triển Option C:** Cùng bạn Huế xây dựng Bảng kiểm toán thay đổi (Diff Audit Console) và nút 1-Click Rollback bảo vệ quyền quyết định tối cao của người dùng.
-- **Quản lý Kỹ thuật & QA:** Thiết lập cấu hình dự án, chạy kiểm thử biên dịch và linter đạt 100% không lỗi.
-- **Thực hiện vai trò Facilitator Session 1:** Chuẩn bị hồ sơ ghi nhận phản hồi `prototype-feedback-note.md` và tuân thủ nghiêm ngặt nguyên tắc không làm giả dữ liệu người dùng.
+Nhóm đã hoàn thành 3 phiên kiểm thử thực địa độc lập với 3 người học thật, áp dụng quy trình Counterbalancing xoay vòng:
 
----
+```text
+Session 1 (Cao Các Tường — 2A202601236, Facilitator: Nguyễn Quang Huy):   A → 🔄 → B → 🔄 → C  ⇒ Chọn Option B (Rank: B > A > C)
+Session 2 (Đinh Lê Quỳnh Phương — 2A202601865, Facilitator: Lăng Thị Phương Huế): B → 🔄 → C → 🔄 → A  ⇒ Chọn Option C (Rank: C > B > A)
+Session 3 (Đặng Đức Hòa — 2A202601351, Facilitator: Huy & Huế):          C → 🔄 → A → 🔄 → B  ⇒ Chọn Option B (Rank: B > A > C)
+```
 
-## 5. Prototype Feedback & Research Status
+### Bài học Thực nghiệm Cốt lõi (Key Empirical Insights):
+1. **Phân bố lựa chọn:** Option B được chọn bởi 2/3 tester (Tường, Hòa) nhờ sự cân bằng tối ưu giữa việc giảm tải soạn thảo và giữ vững quyền làm chủ nhận thức (*"bấm duyệt từng mục giúp tôi vừa đọc vừa học được luôn"*). Option C được chọn bởi 1/3 tester (Phương) nhờ ưu thế tốc độ sát ngày thi kết hợp Bảng Diff Audit trực quan. Option A không được ai chọn vì chi phí nghĩ câu lệnh quá tốn sức (*"phải tự nghĩ câu lệnh thì hơi tốn công"*).
+2. **Cơ chế Niềm tin (Trust Mechanism):** Niềm tin vào AI không đến từ sự tự chủ mà đến từ **Tính minh bạch** (Trích dẫn mở ra đúng dòng bài giảng), **Khả năng rà soát** (Diff Audit) và **Tính khả đảo** (Nút Rollback hủy thay đổi tức thì).
+3. **Ranh giới tương tác Human–AI:** AI được ủy quyền soạn thảo thô và trích xuất ý chính; Con người bắt buộc giữ quyền phê duyệt từng hạt (Granular per-item review) và ra quyết định cuối cùng.
 
-- **Nguyên tắc cốt lõi:** Nhóm tuân thủ nghiêm ngặt quy tắc **No Fake Evidence** của VLearn. Toàn bộ các trường dữ liệu quan sát hành vi người dùng, trích dẫn phỏng vấn và lựa chọn phương án thắng cuộc được đánh dấu minh bạch:
-  ```text
-  REAL USER EVIDENCE REQUIRED — NOT ESTABLISHED FROM AVAILABLE EVIDENCE
-  ```
-- **Hồ sơ phản hồi cá nhân của Nguyễn Quang Huy:** Chi tiết tại [`prototype-feedback-note.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/prototype-feedback-note.md).
-- **Hồ sơ phản hồi của Lăng Thị Phương Huế:** Chi tiết tại [`docs/feedback-hue.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/docs/feedback-hue.md).
-- **Hồ sơ phản hồi độc lập thứ ba:** Chi tiết tại [`docs/feedback-tester3.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/docs/feedback-tester3.md).
-- **Tổng hợp phản hồi nhóm:** Chi tiết tại [`group-feedback-synthesis.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/group-feedback-synthesis.md).
-- **Kế hoạch kiểm thử & Kịch bản dẫn dắt:** Chi tiết tại [`test-plan.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/test-plan.md).
+### Duy nhất 01 Thay đổi Thiết kế Tiếp theo (ONE NEXT CHANGE):
+> **Tích hợp "Bản xem trước Khác biệt Thu nhỏ theo từng Gợi ý" (Per-Suggestion Compact Diff Preview) vào khung làm việc Co-Creation của Option B:** Mỗi thẻ gợi ý hiển thị trực tiếp phần văn bản được AI thêm (xanh) hoặc rút gọn (đỏ) so với đoạn transcript gốc, giúp người học kiểm toán tức thì trong vài giây mà không bị ngợp như Bảng Diff toàn màn hình.
 
 ---
 
-## 6. AI Support Log (Nhật ký sử dụng AI của Nguyễn Quang Huy)
+## 5. Danh mục Hồ sơ Dự án (Project Documentation Directory)
 
-- **AI đã giúp tôi ở đâu:** Hỗ trợ phân tích yêu cầu Master Prompt Day 18; brainstorm và rà soát tính khác biệt thực chất (Distance Check) giữa A/B/C; tạo dữ liệu mẫu bài giảng phân đoạn chất lượng cao; hỗ trợ lập trình React/CSS cho Option A và cơ chế Reset toàn cục.
-- **AI sai hoặc hạn chế ở đâu:** AI ban đầu có xu hướng tự động hóa cả Option A làm mất tính chất User-Led; có xu hướng bịa đặt trích dẫn tester giả để làm đẹp báo cáo; và cơ chế reset gợi ý ban đầu không dọn sạch bộ nhớ cache.
-- **Tôi đã tự sửa / quyết định lại điều gì:** Kiên quyết giữ Option A ở chế độ `ASK / DON'T ACT`; thiết lập cơ chế `resetKey` unmount component để xóa sạch dữ liệu phiên cũ; áp dụng cờ `REAL TESTER EVIDENCE REQUIRED` trên toàn bộ tài liệu nghiên cứu; và tinh chỉnh bảng màu đạt chuẩn WCAG 2.1 AA.
-- **Chi tiết nhật ký:** Xem tại [`ai-support-log.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/ai-support-log.md) (và nhật ký của bạn Huế tại [`docs/ai-support-log-hue.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/docs/ai-support-log-hue.md)).
+- **Thiết kế chi tiết 3 Phương án:** [`three-option-design-sheet.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/three-option-design-sheet.md)
+- **Hồ sơ Session 1 (Cao Các Tường):** [`prototype-feedback-note.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/prototype-feedback-note.md)
+- **Hồ sơ Session 2 (Đinh Lê Quỳnh Phương):** [`docs/feedback-hue.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/docs/feedback-hue.md)
+- **Hồ sơ Session 3 (Đặng Đức Hòa):** [`docs/feedback-tester3.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/docs/feedback-tester3.md)
+- **Tổng hợp & Phân tích Đa phiên:** [`group-feedback-synthesis.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/group-feedback-synthesis.md)
+- **Kế hoạch & Kịch bản Kiểm thử:** [`test-plan.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/test-plan.md)
+- **Báo cáo Thẩm định 5 Gate:** [`docs/gate-audit.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/docs/gate-audit.md)
+- **Phân công Đóng góp:** [`docs/contribution.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/docs/contribution.md)
+- **Nhật ký AI (Nguyễn Quang Huy):** [`ai-support-log.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/ai-support-log.md)
+- **Nhật ký AI (Lăng Thị Phương Huế):** [`docs/ai-support-log-hue.md`](file:///c:/Users/Huy/Track1_Day18_2A202601873_NGUYENQUANGHUY/Track1_Day18_2A202601873_NGUYENQUANGHUY/docs/ai-support-log-hue.md)
 
 ---
 
-## 7. Hướng dẫn chạy ứng dụng Prototype (Run Instructions)
+## 6. Hướng dẫn chạy ứng dụng Prototype (Run Instructions)
 
 ```bash
 # 1. Cài đặt các thư viện phụ thuộc
@@ -110,7 +100,7 @@ npm install
 # 2. Chạy môi trường phát triển (Dev Server)
 npm run dev
 
-# 3. Kiểm tra kiểm thử kiểu dữ liệu và linter
+# 3. Kiểm tra kiểu dữ liệu và linter
 npm run lint
 
 # 4. Chạy bộ kiểm thử tự động

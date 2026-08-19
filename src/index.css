@@ -1030,6 +1030,72 @@ body {
   font-size: 0.75rem;
 }
 
+/* Compact Diff Preview Box for Option B */
+.compact-diff-preview-box {
+  margin-top: 0.6rem;
+  margin-bottom: 0.5rem;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.compact-diff-header {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-highlight);
+  margin-bottom: 0.2rem;
+}
+
+.compact-diff-line {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  padding: 0.25rem 0.45rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.diff-line-added {
+  background: rgba(16, 185, 129, 0.12);
+  border-left: 3px solid var(--accent-emerald);
+  color: #a7f3d0;
+}
+
+.diff-line-removed {
+  background: rgba(244, 63, 94, 0.12);
+  border-left: 3px solid var(--accent-rose);
+  color: #fecdd3;
+}
+
+.diff-indicator {
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.diff-indicator-add {
+  color: #34d399;
+}
+
+.diff-indicator-remove {
+  color: #fb7185;
+}
+
+.diff-text-add {
+  color: #ecfdf5;
+}
+
+.diff-text-remove {
+  color: #ffe4e6;
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+
 .citation-quote-preview {
   color: var(--text-muted);
 }

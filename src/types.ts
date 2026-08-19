@@ -29,6 +29,8 @@ export interface NoteBullet {
   certaintyScore: number;
   included: boolean;
   userEdited?: boolean;
+  compactDiffAdded?: string;
+  compactDiffRemoved?: string;
 }
 
 export interface DiffActionLog {

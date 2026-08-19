@@ -14,6 +14,10 @@ export const OptionB_CoCreate: React.FC<OptionBProps> = ({ onInspectEvidence }) 
   const [activeTab, setActiveTab] = useState<'notes' | 'flashcards'>('notes');
   const [filterUncertainOnly, setFilterUncertainOnly] = useState<boolean>(false);
   const [coCreatePrompt, setCoCreatePrompt] = useState<string>('');
+  const [expandedDiffNoteIds, setExpandedDiffNoteIds] = useState<Record<string, boolean>>({
+    'note-1': true,
+    'note-3': true
+  });
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -47,6 +51,13 @@ export const OptionB_CoCreate: React.FC<OptionBProps> = ({ onInspectEvidence }) 
     showToast('Đã xóa thẻ flashcard này.');
   };
 
+  const handleToggleCompactDiff = (id: string) => {
+    setExpandedDiffNoteIds(prev => ({
+      ...prev,
+      [id]: !prev[id]
+    }));
+  };
+
   // Human prompts AI to adjust draft focus
   const handleApplyAiCoCreateDirection = () => {
     if (!coCreatePrompt.trim()) return;
@@ -61,7 +72,9 @@ export const OptionB_CoCreate: React.FC<OptionBProps> = ({ onInspectEvidence }) 
         sourceQuote: 'Follower sẽ từ chối vote cho Candidate nếu log của Candidate đó kém cập nhật hơn...',
         certaintyLevel: 'high',
         certaintyScore: 90,
-        included: true
+        included: true,
+        compactDiffAdded: `Bổ sung điều kiện so sánh term & index log trước khi bỏ phiếu bầu theo yêu cầu "${coCreatePrompt}".`,
+        compactDiffRemoved: 'Follower sẽ từ chối vote cho Candidate nếu log của Candidate đó kém cập nhật hơn...'
       };
       setNotes(prev => [addedNote, ...prev]);
       setCoCreatePrompt('');
@@ -87,10 +100,11 @@ export const OptionB_CoCreate: React.FC<OptionBProps> = ({ onInspectEvidence }) 
           <span className="badge badge-primary">Option B: Human + AI Co-Creation Workbench</span>
           <span className="badge badge-outline">AI Mode: ACT to suggest / ASK before committing</span>
           <span className="badge badge-subtle">Owner: Lăng Thị Phương Huế (2A202601915)</span>
+          <span className="badge badge-success">✨ Next Change: Compact Diff Preview</span>
         </div>
-        <h2 className="option-headline">Bản thảo đồng sáng tạo với Thẻ chứng cứ & Mức độ tin cậy minh bạch</h2>
+        <h2 className="option-headline">Bản thảo đồng sáng tạo với Thẻ chứng cứ & Bản xem trước khác biệt thu nhỏ (Compact Diff)</h2>
         <p className="option-desc">
-          AI tự động chuẩn bị sẵn bộ khung ghi chú và thẻ ôn tập từ bài giảng, gắn thẻ trích dẫn nguồn (§1.1, §2.3...) kèm điểm độ tin cậy (certainty score). Bạn cùng AI rà soát, chỉnh sửa trực tiếp, hoặc nhập chỉ dẫn để AI viết lại các điểm chưa thỏa đáng.
+          AI tự động chuẩn bị sẵn bộ khung ghi chú từ bài giảng, gắn thẻ trích dẫn nguồn (§1.1, §2.3...) kèm điểm độ tin cậy. Dưới mỗi gợi ý có tích hợp <strong>Bản xem trước Khác biệt thu nhỏ (Compact Diff Preview)</strong> cho biết chính xác phần văn bản AI thêm hoặc cô đọng so với bài giảng gốc trước khi bạn duyệt (Accept) hoặc chỉnh sửa (Edit).
         </p>
       </div>
 
@@ -155,6 +169,7 @@ export const OptionB_CoCreate: React.FC<OptionBProps> = ({ onInspectEvidence }) 
         <div className="cocreate-content-list">
           {displayedNotes.map((note) => {
             const isEditing = editingNoteId === note.id;
+            const isDiffExpanded = !!expandedDiffNoteIds[note.id];
             return (
               <div 
                 key={note.id} 
@@ -169,7 +184,7 @@ export const OptionB_CoCreate: React.FC<OptionBProps> = ({ onInspectEvidence }) 
                         onChange={() => handleToggleNoteInclude(note.id)}
                         aria-label="Chọn ý này vào bản tóm tắt cuối cùng"
                       />
-                      <span className="pill-text">{note.included ? 'Đã chọn' : 'Đã bỏ qua'}</span>
+                      <span className="pill-text">{note.included ? '✓ Đã chấp nhận' : '○ Chưa chấp nhận'}</span>
                     </label>
 
                     <button
@@ -181,7 +196,7 @@ export const OptionB_CoCreate: React.FC<OptionBProps> = ({ onInspectEvidence }) 
                     </button>
 
                     <span className={`status-pill status-${note.certaintyLevel}`}>
-                      {note.certaintyLevel === 'high' ? `Độ tin cậy: ${note.certaintyScore}% (Cao)` : note.certaintyLevel === 'medium' ? `Độ tin cậy: ${note.certaintyScore}% (Khái quát)` : `⚠️ Độ tin cậy: ${note.certaintyScore}% (Cần kiểm tra lại)`}
+                      {note.certaintyLevel === 'high' ? `Độ tin cậy: ${note.certaintyScore}% (Cao)` : note.certaintyLevel === 'medium' ? `Độ tin cậy: ${note.certaintyScore}% (Khái quát)` : `⚠️ Độ tin cậy: ${note.certaintyScore}% (Cần kiểm tra)`}
                     </span>
 
                     {note.userEdited && (
@@ -190,9 +205,18 @@ export const OptionB_CoCreate: React.FC<OptionBProps> = ({ onInspectEvidence }) 
                   </div>
 
                   <div className="card-actions-right">
+                    <button
+                      className={`btn btn-xs ${isDiffExpanded ? 'btn-secondary' : 'btn-outline'}`}
+                      onClick={() => handleToggleCompactDiff(note.id)}
+                      aria-expanded={isDiffExpanded}
+                      aria-label="Xem so sánh khác biệt thu nhỏ cho ý này"
+                    >
+                      {isDiffExpanded ? '🔽 Ẩn Diff' : '🔍 Xem Compact Diff'}
+                    </button>
+
                     {!isEditing && (
                       <button 
-                        className="btn btn-sm btn-subtle"
+                        className="btn btn-xs btn-subtle"
                         onClick={() => handleStartEditNote(note)}
                         aria-label="Sửa lại câu từ của ý này"
                       >
@@ -200,7 +224,7 @@ export const OptionB_CoCreate: React.FC<OptionBProps> = ({ onInspectEvidence }) 
                       </button>
                     )}
                     <button 
-                      className="btn btn-sm btn-danger-subtle"
+                      className="btn btn-xs btn-danger-subtle"
                       onClick={() => handleRejectNote(note.id)}
                       aria-label="Xóa ý này hoàn toàn"
                     >
@@ -225,6 +249,27 @@ export const OptionB_CoCreate: React.FC<OptionBProps> = ({ onInspectEvidence }) 
                     </div>
                   ) : (
                     <p className="cocreate-text">{note.text}</p>
+                  )}
+
+                  {/* ONE NEXT CHANGE: Compact Diff Preview Inside Option B */}
+                  {isDiffExpanded && (note.compactDiffAdded || note.compactDiffRemoved) && (
+                    <div className="compact-diff-preview-box" role="region" aria-label="Bản so sánh khác biệt thu nhỏ của gợi ý này">
+                      <div className="compact-diff-header">
+                        <span className="compact-diff-title">🔍 So sánh với đoạn gốc {note.sourceSectionNumber}:</span>
+                      </div>
+                      {note.compactDiffAdded && (
+                        <div className="compact-diff-line diff-line-added">
+                          <span className="diff-indicator diff-indicator-add" aria-label="Nội dung AI đã thêm hoặc diễn giải mới">[+] Thêm/Diễn giải:</span>
+                          <span className="diff-text-add">{note.compactDiffAdded}</span>
+                        </div>
+                      )}
+                      {note.compactDiffRemoved && (
+                        <div className="compact-diff-line diff-line-removed">
+                          <span className="diff-indicator diff-indicator-remove" aria-label="Nội dung gốc bài giảng đã được lược bỏ hoặc cô đọng">[-] Gốc đã lược:</span>
+                          <span className="diff-text-remove">{note.compactDiffRemoved}</span>
+                        </div>
+                      )}
+                    </div>
                   )}
                 </div>
 
@@ -303,7 +348,7 @@ export const OptionB_CoCreate: React.FC<OptionBProps> = ({ onInspectEvidence }) 
         <div className="summary-info">
           <h4>Trạng thái chuẩn bị ôn thi (Human Review Summary):</h4>
           <p>
-            Đã duyệt <strong>{totalIncludedNotes}</strong> ý ghi chú & <strong>{flashcards.length}</strong> thẻ ôn tập. Mọi dữ liệu đã được đính kèm nguồn trích dẫn.
+            Đã duyệt <strong>{totalIncludedNotes}</strong> ý ghi chú & <strong>{flashcards.length}</strong> thẻ ôn tập. Mọi dữ liệu đã được đính kèm nguồn trích dẫn & kiểm toán Compact Diff.
           </p>
         </div>
         <button 

@@ -82,7 +82,9 @@ export const INITIAL_CANNED_NOTES: NoteBullet[] = [
     sourceQuote: 'Raft phân rã bài toán đồng thuận thành 3 bài toán con độc lập: (1) Bầu chọn Leader (Leader Election), (2) Sao chép Log (Log Replication), và (3) Đảm bảo an toàn (Safety).',
     certaintyLevel: 'high',
     certaintyScore: 95,
-    included: true
+    included: true,
+    compactDiffAdded: 'Raft phân rã bài toán thành 3 phần độc lập: Bầu chọn Leader, Sao chép Log, An toàn dữ liệu.',
+    compactDiffRemoved: 'Raft phân rã bài toán đồng thuận thành 3 bài toán con độc lập: (1) Bầu chọn Leader (Leader Election), (2) Sao chép Log (Log Replication), và (3) Đảm bảo an toàn (Safety).'
   },
   {
     id: 'note-2',
@@ -92,7 +94,9 @@ export const INITIAL_CANNED_NOTES: NoteBullet[] = [
     sourceQuote: 'Tại mọi thời điểm, mỗi node trong Raft chỉ ở 1 trong 3 trạng thái: Follower, Candidate, hoặc Leader. Thời gian được chia thành các Nhiệm kỳ (Terms)...',
     certaintyLevel: 'high',
     certaintyScore: 92,
-    included: true
+    included: true,
+    compactDiffAdded: 'chuyển đổi giữa 3 trạng thái (Follower, Candidate, Leader) qua đồng hồ logic Term tăng dần.',
+    compactDiffRemoved: 'Tại mọi thời điểm, mỗi node trong Raft chỉ ở 1 trong 3 trạng thái: Follower, Candidate, hoặc Leader. Thời gian được chia thành các Nhiệm kỳ (Terms)...'
   },
   {
     id: 'note-3',
@@ -102,7 +106,9 @@ export const INITIAL_CANNED_NOTES: NoteBullet[] = [
     sourceQuote: 'Cơ chế timeout ngẫu nhiên giúp hạn chế hiện tượng chia phiếu (split vote).',
     certaintyLevel: 'medium',
     certaintyScore: 82,
-    included: true
+    included: true,
+    compactDiffAdded: 'giải quyết triệt để xung đột chia phiếu (split vote) khi bầu Leader.',
+    compactDiffRemoved: 'giúp hạn chế hiện tượng chia phiếu (split vote).'
   },
   {
     id: 'note-4',
@@ -112,7 +118,9 @@ export const INITIAL_CANNED_NOTES: NoteBullet[] = [
     sourceQuote: 'Multi-Paxos thiếu đi một cấu trúc trực quan về vai trò của Leader, khiến việc xử lý thay đổi cấu hình mạng và log compaction rất phức tạp.',
     certaintyLevel: 'low',
     certaintyScore: 58,
-    included: false
+    included: false,
+    compactDiffAdded: 'Paxos hoàn toàn không thể cài đặt được trên thực tế vì không có cơ chế Leader Election. [CẢNH BÁO: AI SUY DIỄN QUÁ ĐÀ]',
+    compactDiffRemoved: 'Multi-Paxos thiếu đi một cấu trúc trực quan về vai trò của Leader, khiến việc xử lý thay đổi cấu hình mạng và log compaction rất phức tạp.'
   }
 ];
 
