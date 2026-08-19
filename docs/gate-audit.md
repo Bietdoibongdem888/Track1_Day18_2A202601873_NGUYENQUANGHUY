@@ -14,8 +14,8 @@
 | **Gate 1 — Evidence Continuity** | **PASS** | Tiếp nối chính xác `Case B — AI Notes: Personal Learning Notes` từ Day 17 ([`Bietdoibongdem888/K3-Track1-DAY17-2A202601873-NguyenQuangHuy`](https://github.com/Bietdoibongdem888/K3-Track1-DAY17-2A202601873-NguyenQuangHuy)). Trích xuất đầy đủ 5 thành phần Problem Hypothesis, giữ nguyên các phát biểu gốc của Learner A & Learner B và danh mục Still Unproven. | Không có blocker. |
 | **Gate 2 — Meaningful Options** | **PASS** | Ba phương án A, B, C dùng chung 70% Shared Shell, cùng bối cảnh bài giảng (*Distributed Systems: Raft vs. Paxos*), phân định rõ ranh giới tự chủ: Option A (`ASK / DON'T ACT`), Option B (`ACT to suggest / ASK before committing`), Option C (`ACT`). Vượt qua bài kiểm tra Distance Check. | Không có blocker. |
 | **Gate 3 — Human Control** | **PASS** | Phân định rõ 4 khía cạnh tương tác (Expectation, Agency, Evidence, Control/Recovery). Người dùng luôn là người ra quyết định cuối cùng (Final Decision Owner) với đầy đủ công cụ: Inline Edit, Reject, Delete, Diff Audit và 1-Click Rollback. | Không có blocker. |
-| **Gate 4 — Test-Ready Prototype** | **PASS** | Ứng dụng Micro-prototype React + TS + Vanilla CSS hoạt động hoàn chỉnh, nút **🔄 Reset Scenario** cô lập hoàn toàn trạng thái giữa các phiên, không chứa từ ngữ dẫn dắt ("Best", "Smartest"). Đạt chuẩn tiếp cận WCAG 2.1 AA. | Không có blocker. |
-| **Gate 5 — Learning & Empirical Synthesis** | **PASS** | Hoàn thành 3 phiên kiểm thử thực tế độc lập với 3 người học thật (Cao Các Tường, Đinh Lê Quỳnh Phương, Đặng Đức Hòa) theo thứ tự Counterbalanced xoay vòng. Trích xuất đầy đủ Think-Aloud, hành vi kiểm tra nguồn, điểm khựng, cơ chế niềm tin và ranh giới tương tác Human–AI. Chốt duy nhất **01 Next Change** có nguồn gốc 100% từ bằng chứng thực nghiệm. | Không có blocker. Gate 5 chính thức đạt chuẩn PASS. |
+| **Gate 4 — Test-Ready Prototype** | **PASS** | Ứng dụng Micro-prototype React + TS + Vanilla CSS hoạt động hoàn chỉnh, nút **🔄 Reset Scenario** cô lập hoàn toàn trạng thái giữa các phiên, không chứa từ ngữ dẫn dắt ("Best", "Smartest"). Được thiết kế với độ tương phản và cấu trúc ngữ nghĩa định hướng theo tiêu chuẩn tiếp cận WCAG 2.1 AA. | Không có blocker. |
+| **Gate 5 — Learning & Empirical Synthesis** | **PASS** | Hoàn thành 3 phiên kiểm thử thực tế độc lập với 3 người học thật (Cao Các Tường, Đinh Lê Quỳnh Phương, Đặng Đức Hòa) theo thứ tự Counterbalanced xoay vòng để giảm thiểu sai số thứ tự. Trích xuất đầy đủ Think-Aloud, hành vi kiểm tra nguồn, điểm khựng, cơ chế niềm tin và ranh giới tương tác Human–AI. Chốt và triển khai duy nhất **01 Next Change** (Per-Suggestion Compact Diff) có nguồn gốc 100% từ bằng chứng thực nghiệm. | Không có blocker. Gate 5 chính thức đạt chuẩn PASS. |
 
 ---
 
@@ -45,15 +45,15 @@
 
 ### Gate 5: Empirical Synthesis (PASS)
 - **3 Người học thực tế đã hoàn thành kiểm thử:**
-  1. *Cao Các Tường (2A202601236 — Session 1, Facilitator: Nguyễn Quang Huy):* Trải nghiệm `A → B → C`. Chọn **Option B** vì đạt sự cân bằng tối ưu giữa tốc độ và quyền duyệt từng ý.
-  2. *Đinh Lê Quỳnh Phương (2A202601865 — Session 2, Facilitator: Lăng Thị Phương Huế):* Trải nghiệm `B → C → A`. Chọn **Option C** vì ưu tiên tốc độ sát ngày thi và rất an tâm nhờ có Bảng Diff Audit trực quan.
-  3. *Đặng Đức Hòa (2A202601351 — Session 3, Facilitator: Huy & Huế):* Trải nghiệm `C → A → B`. Chọn **Option B** vì coi trọng việc "vừa duyệt vừa học", kiên quyết loại bỏ tự động hóa ồ ạt của Option C qua nút Rollback.
+  1. *Cao Các Tường (2A202601236 — Session 1, Facilitator: Nguyễn Quang Huy):* Trải nghiệm `A → B → C`. Chọn **Option B** (Rank: B > A > C) vì đạt sự cân bằng tối ưu giữa tốc độ và quyền duyệt từng ý.
+  2. *Đinh Lê Quỳnh Phương (2A202601865 — Session 2, Facilitator: Lăng Thị Phương Huế):* Trải nghiệm `B → C → A`. Chọn **Option C** (Rank: C > B > A) vì ưu tiên tốc độ sát ngày thi và rất an tâm nhờ có Bảng Diff Audit trực quan.
+  3. *Đặng Đức Hòa (2A202601351 — Session 3, Facilitator: Huy & Huế):* Trải nghiệm `C → A → B`. Chọn **Option B** (Rank: B > A > C) vì coi trọng việc "vừa duyệt vừa học", kiên quyết loại bỏ tự động hóa ồ ạt của Option C qua nút Rollback.
 - **Tổng hợp & Phân tích Đa phiên (Cross-Session Synthesis):**
-  - *Điểm hội tụ:* 100% tester từ chối phương án thủ công hoàn toàn (Option A); 100% yêu cầu phải có công cụ kiểm toán và phục hồi (Diff / Rollback / Citation).
+  - *Điểm hội tụ:* Không người học nào chọn Option A làm phương án số 1 do rào cản phải tự nghĩ câu lệnh (Prompting friction); Cả 3 người học đều yêu cầu phải có công cụ kiểm toán và phục hồi (Diff / Rollback / Citation).
   - *Ranh giới Human–AI:* AI hỗ trợ soạn thảo thô và trích xuất ý chính; Con người giữ quyền duyệt từng hạt (Granular approval), chỉnh sửa văn phong và đưa ra quyết định cuối cùng.
   - *Cơ chế niềm tin:* Niềm tin không đến từ sự tự chủ của AI mà đến từ tính minh bạch (Trích dẫn nguồn), khả năng rà soát (Diff) và tính khả đảo (Rollback).
 - **Duy nhất 01 Thay đổi Tiếp theo (ONE NEXT CHANGE):**
-  - **Quyết định:** Tích hợp "Bản xem trước Khác biệt Thu nhỏ theo từng Gợi ý" (Per-Suggestion Compact Diff Preview) vào trực tiếp từng thẻ gợi ý của Option B.
+  - **Quyết định & Thực thi:** Tích hợp "Bản xem trước Khác biệt Thu nhỏ theo từng Gợi ý" (Per-Suggestion Compact Diff Preview) vào trực tiếp từng thẻ gợi ý của Option B kèm nhãn phân biệt rõ ràng.
 
 ---
 

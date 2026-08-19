@@ -12,7 +12,7 @@
 - **Student ID / MHV:** `2A202601236`
 - **Background / Relevant Context:** Active Online Learner — Sinh viên thường xuyên tự học qua video bài giảng và slide PDF trên laptop; có thói quen ghi chép số vào Notion nhưng gặp khó khăn khi bài giảng có nhiều công thức toán và sơ đồ kỹ thuật.
 - **Session Facilitator:** Nguyễn Quang Huy (`2A202601873`)
-- **Execution Order:** Option A → 🔄 Reset → Option B → 🔄 Reset → Option C (Tuân thủ kịch bản Counterbalancing)
+- **Execution Order:** Option A → 🔄 Reset → Option B → 🔄 Reset → Option C (Tuân thủ kịch bản Counterbalancing để giảm thiểu thiên kiến thứ tự)
 - **Session Status:** `COMPLETED (REAL HUMAN TESTER)`
 
 ---
@@ -25,33 +25,31 @@
 
 ---
 
-## 3. Behavioral Observations Across Options
+## 3. Primary Observation Dimensions (Tối đa 5 khía cạnh cốt lõi)
 
-### Option A — User-Led Manual Assist (`ASK / DON'T ACT`)
-- **First Action:** Tester mở màn hình, nhìn giao diện trắng và dừng lại bối rối khoảng 4 giây để tìm thanh công cụ.
-- **Think-Aloud & Thao tác:** Sau khi định thần, tester chủ động gõ câu lệnh (prompt) thủ công để yêu cầu AI tóm tắt bài giảng.
+### 1. First Action (Hành động đầu tiên)
+- **Option A:** Nhìn giao diện trắng, dừng lại bối rối khoảng 4 giây để tìm công cụ, sau đó tự gõ câu lệnh prompt yêu cầu AI tóm tắt bài giảng.
+- **Option B:** Đọc ngay khu vực AI Suggestions hiển thị sẵn các gạch đầu dòng dự thảo.
+- **Option C:** Toàn bộ Study Kit đã tạo sẵn; tester lập tức mở bảng "Xem khác biệt (Diff Audit)" để kiểm tra.
+
+### 2. Hesitation / Misunderstanding (Điểm khựng & Hiểu lầm)
+- **Option A:** Khựng lại vì hiệu ứng "trang trắng" (Cold-start friction) và tốn công sức suy nghĩ prompt.
   > Exact Quote: *"Nó không tự gợi ý gì cả à? Phải tự nghĩ câu lệnh thì hơi tốn công đối với người đang vội chuẩn bị thi."*
-- **Kỳ vọng vs. Thực tế:** Tester kỳ vọng hệ thống có sẵn các gợi ý ban đầu hoặc gợi ý lệnh nhanh, nhưng thực tế phải tự tư duy và soạn thảo câu lệnh từ đầu.
-- **Điểm khựng & Rào cản:** Khựng lại vì hiệu ứng "trang trắng" (Cold-start friction) và tốn công sức suy nghĩ prompt (Prompting effort).
-- **Phục hồi (Recovery):** Tự gõ prompt thành công mà không cần người điều phối trợ giúp (`FACILITATOR ASSISTANCE: NO`).
-
-### Option B — Human + AI Co-Creation Workbench (`ACT to suggest / ASK before committing`)
-- **First Action:** Tester nhìn vào khu vực AI Suggestions hiển thị sẵn các gạch đầu dòng dự thảo.
-- **Think-Aloud & Thao tác:** Tester chấp nhận 2/3 gợi ý ban đầu, chủ động bấm kiểm tra các chip trích dẫn nguồn (§1.1, §2.3) và trực tiếp chỉnh sửa câu từ của 1 đoạn tóm tắt do cảm thấy AI tóm tắt còn thiếu ý chính quan trọng.
-  > Exact Quote: *"Nút 'Chấp nhận gợi ý' này vừa vặn. Mình vẫn kiểm soát được nội dung mà không mất công tự gõ prompt từ đầu."*
-- **Độ tin cậy & Kiểm tra bằng chứng:** Việc AI gợi ý sẵn giúp giảm tải gõ phím, nhưng quyền bấm `Chấp nhận` và công cụ sửa trực tiếp giúp duy trì sự yên tâm.
-- **Phục hồi (Recovery):** Thao tác chỉnh sửa inline diễn ra mượt mà, tự nhiên.
-
-### Option C — Autonomous AI Study Kit (`ACT`)
-- **First Action:** Ngay khi mở ra, toàn bộ Study Kit đã được tạo sẵn. Tester mở ngay bảng "Xem khác biệt (Diff Audit)" để kiểm tra.
-- **Think-Aloud & Thao tác:** Tester bị choáng ngợp trước số lượng lớn nội dung và thay đổi được AI tự động chèn vào cùng một lúc. Tester bấm nút **1-Click Rollback** 1 lần để khôi phục trạng thái ban đầu.
+- **Option B:** Không có hiểu lầm đáng kể; tester hiểu rõ cơ chế duyệt từng mục.
+- **Option C:** Choáng ngợp trước lượng lớn nội dung và thay đổi được AI tự động chèn vào cùng một lúc.
   > Exact Quote: *"Nó sửa nhanh quá làm mình giật mình. Cảm giác như bài này của AI viết chứ không phải của mình nữa."*
-- **Điểm khựng & Cảm xúc:** Xuất hiện cảm giác mất quyền sở hữu nhận thức (Loss of cognitive ownership) khi AI tự động làm toàn bộ mà không hỏi ý kiến trước. Nút Rollback đóng vai trò như chiếc "phanh an toàn" giúp phục hồi trạng thái.
 
----
+### 3. Evidence Read / Ignored (Đọc hay bỏ qua bằng chứng)
+- **Option B:** Chủ động bấm kiểm tra các chip trích dẫn nguồn (§1.1, §2.3) để đối chiếu trước khi duyệt.
+- **Option C:** Mở bảng Diff Audit để rà soát danh sách thay đổi.
 
-## 4. Post-Test Evaluation & Final Decision
+### 4. Correction / Recovery / Facilitator Help (Sửa đổi & Phục hồi)
+- **Option A:** Tự gõ prompt thành công (`FACILITATOR ASSISTANCE: NO`).
+- **Option B:** Chấp nhận 2/3 gợi ý ban đầu, trực tiếp chỉnh sửa câu từ của 1 đoạn tóm tắt do cảm thấy AI tóm tắt còn thiếu ý chính quan trọng.
+  > Exact Quote: *"Nút 'Chấp nhận gợi ý' này vừa vặn. Mình vẫn kiểm soát được nội dung mà không mất công tự gõ prompt từ đầu."*
+- **Option C:** Bấm nút **1-Click Rollback** 1 lần để khôi phục trạng thái ban đầu sau khi bị ngợp bởi lượng thay đổi tự động.
 
+### 5. Final Choice, Reason & Trade-off (Lựa chọn cuối cùng & Đánh đổi)
 - **Xếp hạng phương án (Ranking):**
   1. **Option B** (Hạng 1 — Tối ưu nhất)
   2. **Option A** (Hạng 2)
@@ -63,7 +61,7 @@
 
 ---
 
-## 5. Four-Layer Feedback Analysis
+## 4. Four-Layer Feedback Analysis (Mô hình 4 Tầng Chuẩn)
 
 ### Layer 1: OBSERVED (Tester thực sự đã làm / nói gì?)
 - Tester phản ứng tiêu cực với "trang trắng" và công sức nghĩ prompt ở Option A (*"phải tự nghĩ câu lệnh thì hơi tốn công"*).
@@ -73,9 +71,10 @@
 ### Layer 2: INTERPRETED (Nhóm diễn giải ý nghĩa thiết kế)
 - Người học cần AI hỗ trợ vượt qua rào cản khởi động (khởi tạo bản thảo), nhưng đòi hỏi quyền kiểm soát dạng hạt (Granular control — duyệt/sửa từng ý) để duy trì quyền làm chủ nhận thức (Cognitive ownership). Tự động hóa hàng loạt không qua phê duyệt tạo ra rào cản tâm lý sợ sai sót kiến thức.
 
-### Layer 3: IMPLICATION (Hàm ý thiết kế cho sản phẩm)
-- Nên tích hợp các cơ chế kiểm toán thay đổi (Diff Preview) trực tiếp vào từng thẻ gợi ý của Option B thay vì bắt người dùng mở bảng Diff toàn màn hình, giúp việc duyệt từng ý trở nên minh bạch và nhanh chóng hơn.
+### Layer 3: DECIDED — NEXT CHANGE (Session Candidate)
+- Đề xuất ứng viên thay đổi: Tích hợp cơ chế kiểm toán thay đổi thu nhỏ (Compact Diff Preview) trực tiếp vào từng thẻ gợi ý của Option B thay vì bắt người dùng mở bảng Diff toàn màn hình gây ngợp.
 
 ### Layer 4: STILL UNPROVEN (Những giả thuyết chưa thể kết luận)
 - Mức độ tin tưởng lâu dài của sinh viên khi sử dụng Option B qua nhiều tuần học liên tục.
 - Liệu sinh viên có bỏ qua việc đọc chip trích dẫn nguồn khi bài học quá dài (> 20 trang transcript) hay không.
+- Sự sẵn sàng chi trả hoặc mức độ chấp nhận sử dụng giải pháp AI trong quy trình học tập thường nhật.
