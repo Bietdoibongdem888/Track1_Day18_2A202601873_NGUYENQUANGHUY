@@ -373,6 +373,7 @@ body {
   display: flex;
   gap: 1.5rem;
   align-items: flex-start;
+  width: 100%;
 }
 
 .workspace-column {
@@ -381,14 +382,17 @@ body {
   border-radius: var(--radius-lg);
   padding: 1.25rem;
   backdrop-filter: blur(12px);
+  min-width: 0;
 }
 
 .left-pane {
   flex: 1.1;
+  min-width: 0;
 }
 
 .right-pane {
   flex: 1.1;
+  min-width: 0;
 }
 
 .pane-header {
