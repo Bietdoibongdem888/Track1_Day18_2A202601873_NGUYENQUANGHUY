@@ -7,7 +7,14 @@ import { OptionC_AiFirst } from './components/OptionC_AiFirst';
 import { EvidenceModal } from './components/EvidenceModal';
 
 export const App: React.FC = () => {
-  const [currentOption, setCurrentOption] = useState<OptionType>('A');
+  const [currentOption, setCurrentOption] = useState<OptionType>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const opt = params.get('option')?.toUpperCase();
+    if (opt === 'A' || opt === 'B' || opt === 'C') {
+      return opt as OptionType;
+    }
+    return 'A';
+  });
   const [resetKey, setResetKey] = useState<number>(0);
   const [inspectModalData, setInspectModalData] = useState<{
     isOpen: boolean;

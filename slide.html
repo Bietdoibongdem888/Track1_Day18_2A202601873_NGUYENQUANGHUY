@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VLearn AI Study Assistant — Demo Slideshow</title>
+  <!-- Import Outfit and Inter Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: rgba(17, 24, 39, 0.75);
+      --border-glass: rgba(255, 255, 255, 0.1);
+      --accent-indigo: #6366f1;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      
+      --text-main: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-highlight: #ffffff;
+      --font-sans: 'Inter', sans-serif;
+      --font-display: 'Outfit', sans-serif;
+      
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --transition-normal: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      overflow: hidden;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.1) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    /* Presentation Wrapper */
+    .deck-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.5rem;
+    }
+
+    /* Slide Footer & Navigation Controls */
+    .deck-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      border-bottom: 1px solid var(--border-glass);
+      padding-bottom: 1rem;
+    }
+
+    .deck-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: bold;
+      font-family: var(--font-display);
+    }
+
+    .deck-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .deck-authors {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .deck-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      border-top: 1px solid var(--border-glass);
+      padding-top: 1rem;
+    }
+
+    .slide-progress {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .deck-controls {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .nav-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: var(--font-display);
+      transition: all var(--transition-normal);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent-indigo);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Slides Box */
+    .slides-viewport {
+      flex: 1;
+      position: relative;
+      margin: 1.5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transform: translateX(50px);
+      pointer-events: none;
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .slide.prev {
+      transform: translateX(-50px);
+    }
+
+    /* Common Slide Layouts */
+    .slide-content-center {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .slide-split {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 2.5rem;
+      height: 100%;
+      align-items: center;
+    }
+
+    /* Typography inside slides */
+    h1.slide-title-large {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff 30%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.5rem;
+    }
+
+    h2.slide-section-title {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text-highlight);
+      margin-bottom: 1rem;
+      border-left: 5px solid var(--accent-indigo);
+      padding-left: 0.75rem;
+    }
+
+    .slide-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .slide-bullets {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      list-style-type: none;
+    }
+
+    .slide-bullets li {
+      position: relative;
+      padding-left: 1.75rem;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .slide-bullets li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyan);
+      font-weight: bold;
+    }
+
+    .slide-bullets li strong {
+      color: var(--text-highlight);
+      font-weight: 600;
+    }
+
+    /* Painpoints Card Styles */
+    .painpoints-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .pain-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .pain-card:hover {
+      border-color: var(--accent-rose);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(244, 63, 94, 0.1);
+    }
+
+    .pain-badge {
+      align-self: flex-start;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid var(--accent-rose);
+      color: #fca5a5;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: var(--font-display);
+    }
+
+    .pain-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-highlight);
+    }
+
+    .pain-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Option Cards layout for Slide 3 */
+    .options-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .opt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+      transition: all var(--transition-normal);
+    }
+
+    .opt-card.opt-a:hover { border-color: var(--accent-cyan); }
+    .opt-card.opt-b:hover { border-color: var(--accent-indigo); }
+    .opt-card.opt-c:hover { border-color: var(--accent-emerald); }
+
+    .opt-letter {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .opt-a .opt-letter { background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+    .opt-b .opt-letter { background: rgba(99, 102, 241, 0.15); color: var(--accent-indigo); border: 1px solid var(--accent-indigo); }
+    .opt-c .opt-letter { background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); border: 1px solid var(--accent-emerald); }
+
+    .opt-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-highlight);
+      margin-bottom: 0.5rem;
+    }
+
+    .opt-agency {
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      margin-bottom: 0.75rem;
+      display: inline-block;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+    }
+    
+    .opt-a .opt-agency { background: rgba(6, 182, 212, 0.1); color: var(--accent-cyan); }
+    .opt-b .opt-agency { background: rgba(99, 102, 241, 0.1); color: #a5b4fc; }
+    .opt-c .opt-agency { background: rgba(16, 185, 129, 0.1); color: #6ee7b7; }
+
+    .opt-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Embedded Demo Iframe Frame */
+    .demo-frame-container {
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      position: relative;
+    }
+
+    .demo-frame-header {
+      background: #111827;
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+    }
+    .dot-red { background: var(--accent-rose); }
+    .dot-yellow { background: var(--accent-amber); }
+    .dot-green { background: var(--accent-emerald); }
+
+    .browser-address {
+      background: rgba(255,255,255,0.05);
+      padding: 0.2rem 1.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      min-width: 300px;
+      text-align: center;
+      border: 1px solid var(--border-glass);
+    }
+
+    .demo-iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: var(--bg-primary);
+    }
+
+    /* Utility badges */
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-outline-indigo {
+      border: 1px solid var(--accent-indigo);
+      color: #a5b4fc;
+    }
+    .badge-outline-cyan {
+      border: 1px solid var(--accent-cyan);
+      color: #8ae4f2;
+    }
+    .badge-outline-emerald {
+      border: 1px solid var(--accent-emerald);
+      color: #86efac;
+    }
+
+    /* Key visual styles */
+    .title-highlight-gradient {
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+
+    /* Keyboard prompt element */
+    .keyboard-hint {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="deck-container">
+    
+    <!-- Header: Deck Info -->
+    <header class="deck-header">
+      <div class="deck-logo">
+        <div class="logo-icon" aria-hidden="true">V</div>
+        <span class="deck-title">VLearn AI Study Assistant</span>
+      </div>
+      <div class="deck-authors">
+        Tác giả: <strong>Nguyễn Quang Huy</strong> (Option A) &amp; <strong>Lăng Thị Phương Huế</strong> (Option B)
+      </div>
+    </header>
+
+    <!-- Center Viewport for Slides -->
+    <main class="slides-viewport">
+
+      <!-- SLIDE 1: Title Slide -->
+      <section class="slide active" id="slide-1">
+        <div class="slide-content-center">
+          <span class="badge badge-outline-indigo" style="margin-bottom: 1rem; font-family: var(--font-mono)">SUBMISSION PRESENTATION</span>
+          <h1 class="slide-title-large">VLearn AI Study Assistant</h1>
+          <p class="slide-subtitle" style="font-family: var(--font-display); font-size: 1.6rem; color: #fff;">
+            Trợ lý Tự học Thông minh &amp; Tóm tắt Bài giảng
+          </p>
+          <p class="slide-subtitle" style="max-width: 650px; margin: 0 auto 2.5rem; font-size: 1rem;">
+            Đánh giá Micro-prototypes về ranh giới tương tác Người - AI (Human–AI Decision Boundary) dựa trên dữ liệu nghiên cứu thực nghiệm.
+          </p>
+          <div style="display: flex; justify-content: center; gap: 2rem;">
+            <div style="text-align: left; background: rgba(255,255,255,0.03); padding: 1rem 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-glass);">
+              <span style="font-size: 0.75rem; color: var(--text-secondary); display: block;">Primary Owner Option A:</span>
+              <strong style="font-family: var(--font-display)">Nguyễn Quang Huy</strong>
+              <span style="font-family: var(--font-mono); font-size: 0.8rem; display: block; color: var(--accent-cyan)">MHV: 2A202601873</span>
+            </div>
+            <div style="text-align: left; background: rgba(255,255,255,0.03); padding: 1rem 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-glass);">
+              <span style="font-size: 0.75rem; color: var(--text-secondary); display: block;">Primary Owner Option B:</span>
+              <strong style="font-family: var(--font-display)">Lăng Thị Phương Huế</strong>
+              <span style="font-family: var(--font-mono); font-size: 0.8rem; display: block; color: var(--accent-indigo)">MHV: 2A202601915</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Painpoints -->
+      <section class="slide" id="slide-2">
+        <h2 class="slide-section-title">3 Nỗi đau cốt lõi khi tự học bài giảng dài</h2>
+        <p class="slide-subtitle">Từ phỏng vấn thực địa và quan sát hành vi của học viên trực tuyến chủ động (Active Online Learners).</p>
+        
+        <div class="painpoints-grid">
+          
+          <div class="pain-card">
+            <span class="pain-badge">NỖI ĐAU 1</span>
+            <h3 class="pain-title">Phân mảnh &amp; Mất ngữ cảnh</h3>
+            <p class="pain-desc">
+              Học viên chụp ảnh slide lưu trong album cá nhân, viết note vội trên app bên ngoài. Khi ôn thi, mất <strong>5+ phút</strong> lướt tìm ảnh và không nhớ ghi chú thuộc ngữ cảnh nào của bài giảng.
+            </p>
+          </div>
+
+          <div class="pain-card">
+            <span class="pain-badge">NỖI ĐAU 2</span>
+            <h3 class="pain-title">Gánh nặng viết Prompt</h3>
+            <p class="pain-desc">
+              Sử dụng các chatbot thông thường (như ChatGPT) bắt học viên phải tự suy nghĩ và gõ các câu lệnh tóm tắt, tạo flashcard. Điều này gây <strong>mệt mỏi nhận thức (cognitive friction)</strong> khi họ đã kiệt sức sau buổi học.
+            </p>
+          </div>
+
+          <div class="pain-card">
+            <span class="pain-badge">NỖI ĐAU 3</span>
+            <h3 class="pain-title">Ngợp &amp; Mất quyền làm chủ</h3>
+            <p class="pain-desc">
+              Các AI tự động hóa hoàn toàn tạo ra hàng tá tài liệu trong 1 click. Người học cảm thấy bị <strong>tước quyền học tập</strong>, hoang mang vì sợ AI bịa đặt thuật ngữ (hallucinations) mà không có cách kiểm toán tiện lợi.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Design Concept -->
+      <section class="slide" id="slide-3">
+        <h2 class="slide-section-title">Phương pháp tiếp cận: 3 Cấp độ Tự chủ của AI</h2>
+        <p class="slide-subtitle">Chúng tôi phát triển micro-prototype chứa 3 phương án thiết kế tương tác khác biệt rõ rệt để tìm ra điểm cân bằng tối ưu.</p>
+        
+        <div class="options-matrix">
+          
+          <div class="opt-card opt-a">
+            <div class="opt-letter">A</div>
+            <h3 class="opt-title">Option A: User-Led Assist</h3>
+            <span class="opt-agency">ASK / DON'T ACT</span>
+            <p class="opt-desc">
+              AI thụ động 100%. Người học tự đọc bài giảng, tự viết note. Chỉ gọi AI tóm tắt hoặc tạo flashcard khi chủ động bấm nút cho đoạn cụ thể.
+            </p>
+          </div>
+
+          <div class="opt-card opt-b">
+            <div class="opt-letter">B</div>
+            <h3 class="opt-title">Option B: Interactive Co-Creation</h3>
+            <span class="opt-agency">ACT to suggest / ASK before committing</span>
+            <p class="opt-desc">
+              AI gợi ý sẵn bản thảo kèm chip dẫn chứng và nhãn độ tin cậy. Người học duyệt/chỉnh sửa từng hạt nhỏ. Tích hợp Compact Diff Preview.
+            </p>
+          </div>
+
+          <div class="opt-card opt-c">
+            <div class="opt-letter">C</div>
+            <h3 class="opt-title">Option C: Autonomous AI Kit</h3>
+            <span class="opt-agency">ACT (AI-First)</span>
+            <p class="opt-desc">
+              AI tự động sinh trọn gói tài liệu ngay từ đầu. Người học kiểm soát thông qua Bảng so sánh thay đổi Diff Audit và nút 1-Click Rollback.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Demo Option A -->
+      <section class="slide" id="slide-4">
+        <div class="slide-split">
+          <div>
+            <span class="badge badge-outline-cyan" style="margin-bottom: 0.5rem;">OPTION A</span>
+            <h2 class="slide-section-title" style="border-left-color: var(--accent-cyan)">User-Led Manual Assist</h2>
+            <p class="slide-subtitle" style="font-size: 0.95rem; margin-bottom: 1.25rem;">Người học giữ 100% quyền kiểm soát, AI chỉ hỗ trợ theo yêu cầu.</p>
+            <ul class="slide-bullets">
+              <li><strong>Cơ chế:</strong> Người học duyệt bài giảng bên trái, tự nhập ghi chú thủ công bên phải.</li>
+              <li><strong>Sự hỗ trợ của AI:</strong> Bấm nút ✨ để gọi AI tóm tắt hoặc tạo flashcard riêng cho phân đoạn đang xem.</li>
+              <li><strong>Đánh giá thực nghiệm:</strong> An toàn cao nhưng chi phí nghĩ câu lệnh (cold-start) lớn. Không ai chọn làm phương án tối ưu nhất.</li>
+            </ul>
+            <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-secondary);">
+              👉 <em>Hãy tương tác trực tiếp với prototype bên phải để trải nghiệm luồng làm việc thủ công.</em>
+            </div>
+          </div>
+          
+          <div class="demo-frame-container">
+            <div class="demo-frame-header">
+              <div class="browser-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="browser-address">http://localhost:5173/?option=A</div>
+              <div style="width: 40px"></div>
+            </div>
+            <!-- Iframe to Live React App Option A -->
+            <iframe class="demo-iframe" src="http://localhost:5173/?option=A"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Demo Option C -->
+      <section class="slide" id="slide-5">
+        <div class="slide-split">
+          <div>
+            <span class="badge badge-outline-emerald" style="margin-bottom: 0.5rem;">OPTION C</span>
+            <h2 class="slide-section-title" style="border-left-color: var(--accent-emerald)">Autonomous AI Study Kit</h2>
+            <p class="slide-subtitle" style="font-size: 0.95rem; margin-bottom: 1.25rem;">AI tự động tạo trọn gói, bảo vệ bởi Diff Audit và Rollback.</p>
+            <ul class="slide-bullets">
+              <li><strong>Cơ chế:</strong> Ghi chú và flashcard được tạo ngay 100% khi mở bài học mà không tốn công gõ.</li>
+              <li><strong>Cơ chế an toàn:</strong> Bảng Diff Audit toàn màn hình để rà soát thay đổi của AI + Nút Rollback hủy mọi chỉnh sửa.</li>
+              <li><strong>Đánh giá thực nghiệm:</strong> Tốc độ cao nhất (tiết kiệm 80% thời gian) nhưng dễ gây hoang mang, ngợp và ỷ lại nếu không có Diff hỗ trợ.</li>
+            </ul>
+            <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-secondary);">
+              👉 <em>Hãy tương tác trực tiếp bên phải và xem Bảng Diff Audit toàn màn hình.</em>
+            </div>
+          </div>
+          
+          <div class="demo-frame-container">
+            <div class="demo-frame-header">
+              <div class="browser-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="browser-address">http://localhost:5173/?option=C</div>
+              <div style="width: 40px"></div>
+            </div>
+            <!-- Iframe to Live React App Option C -->
+            <iframe class="demo-iframe" src="http://localhost:5173/?option=C"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Demo Option B -->
+      <section class="slide" id="slide-6">
+        <div class="slide-split">
+          <div>
+            <span class="badge badge-outline-indigo" style="margin-bottom: 0.5rem;">OPTION B (CHIẾN THẮNG)</span>
+            <h2 class="slide-section-title">Interactive Co-Creation Workbench</h2>
+            <p class="slide-subtitle" style="font-size: 0.95rem; margin-bottom: 1.25rem;">Cân bằng hoàn hảo giữa tốc độ và quyền làm chủ nhận thức.</p>
+            <ul class="slide-bullets">
+              <li><strong>Gợi ý &amp; Phê duyệt:</strong> AI đề xuất bản thảo dưới dạng thẻ, người học bấm nút duyệt (Accept) từng ý.</li>
+              <li><strong>📍 Đối chiếu nguồn gốc:</strong> Bấm chip dẫn nguồn (§2.3) để hiển thị chính xác dòng văn bản bài giảng gốc.</li>
+              <li><strong>✨ Compact Diff Preview:</strong> Xem trực tiếp AI đã thêm/bớt câu chữ gì (highlight xanh/đỏ) ngay dưới thẻ gợi ý để sửa đổi inline tức thì.</li>
+            </ul>
+            <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-secondary);">
+              👉 <em>Hãy bấm thử nút "Xem Compact Diff" hoặc sửa trực tiếp câu từ của thẻ gợi ý bên phải.</em>
+            </div>
+          </div>
+          
+          <div class="demo-frame-container">
+            <div class="demo-frame-header">
+              <div class="browser-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="browser-address">http://localhost:5173/?option=B</div>
+              <div style="width: 40px"></div>
+            </div>
+            <!-- Iframe to Live React App Option B -->
+            <iframe class="demo-iframe" src="http://localhost:5173/?option=B"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Summary & Philosophy -->
+      <section class="slide" id="slide-7">
+        <div class="slide-content-center">
+          <h2 class="slide-section-title" style="display:inline-block; border-left:none; padding-left:0; margin-bottom: 1.5rem;">
+            Kết luận &amp; Triết lý Thiết kế Tương tác Human–AI
+          </h2>
+          <p class="slide-subtitle" style="font-size: 1.15rem; max-width: 800px; margin: 0 auto 2rem;">
+            Niềm tin của con người đối với các hệ thống AI học tập không đến từ sự tự động hóa hoàn toàn, mà đến từ các quyền năng kiểm soát thiết yếu:
+          </p>
+          
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; text-align: left; margin-bottom: 2rem;">
+            <div style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-glass);">
+              <h3 style="color: var(--accent-cyan); font-family: var(--font-display); margin-bottom: 0.5rem;">1. Tính Minh Bạch</h3>
+              <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5;">
+                Dẫn chứng nguồn gốc rõ ràng (Citations) để người dùng có thể tra cứu và đối chiếu lại ngữ cảnh bài giảng bất kỳ lúc nào.
+              </p>
+            </div>
+            <div style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-glass);">
+              <h3 style="color: var(--accent-indigo); font-family: var(--font-display); margin-bottom: 0.5rem;">2. Khả Năng Rà Soát</h3>
+              <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5;">
+                Nhìn ra ngay sự can thiệp của AI thông qua công cụ so sánh Diff (đặc biệt là Compact Diff) giúp giảm tải nhận thức rà soát lỗi.
+              </p>
+            </div>
+            <div style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-glass);">
+              <h3 style="color: var(--accent-emerald); font-family: var(--font-display); margin-bottom: 0.5rem;">3. Tính Khả Đảo</h3>
+              <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5;">
+                Cho phép người dùng chỉnh sửa trực tiếp (Inline Edit) và hoàn tác 1 chạm (Rollback), đảm bảo tiếng nói cuối cùng thuộc về con người.
+              </p>
+            </div>
+          </div>
+
+          <p style="color: #a5b4fc; font-weight: 600; font-family: var(--font-display)">
+            AI đóng vai trò Soạn bản thảo — Con người đóng vai trò Kiểm toán và Đưa ra quyết định.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer: Progress & Navigation Buttons -->
+    <footer class="deck-footer">
+      <div class="slide-progress" id="progress-indicator">
+        Slide 1 / 7
+      </div>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <span class="keyboard-hint">Di chuyển bằng phím ← / → hoặc Space</span>
+        <div class="deck-controls">
+          <button class="nav-btn" id="btn-prev" onclick="changeSlide(-1)">
+            ← Slide trước
+          </button>
+          <button class="nav-btn" id="btn-next" onclick="changeSlide(1)" style="background: var(--accent-indigo); border-color: var(--accent-indigo);">
+            Slide tiếp theo →
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const progressIndicator = document.getElementById('progress-indicator');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    let currentSlideIndex = 0;
+
+    function updateDeck() {
+      slides.forEach((slide, index) => {
+        slide.classList.remove('active', 'prev');
+        if (index === currentSlideIndex) {
+          slide.classList.add('active');
+        } else if (index < currentSlideIndex) {
+          slide.classList.add('prev');
+        }
+      });
+
+      // Update progress text
+      progressIndicator.innerText = `Slide ${currentSlideIndex + 1} / ${slides.length}`;
+
+      // Disable/Enable buttons
+      btnPrev.disabled = currentSlideIndex === 0;
+      btnNext.disabled = currentSlideIndex === slides.length - 1;
+      
+      // Update next button styling on final slide
+      if (currentSlideIndex === slides.length - 1) {
+        btnNext.style.opacity = '0.5';
+        btnNext.style.cursor = 'not-allowed';
+      } else {
+        btnNext.style.opacity = '1';
+        btnNext.style.cursor = 'pointer';
+      }
+    }
+
+    function changeSlide(direction) {
+      const targetIndex = currentSlideIndex + direction;
+      if (targetIndex >= 0 && targetIndex < slides.length) {
+        currentSlideIndex = targetIndex;
+        updateDeck();
+      }
+    }
+
+    // Keyboard controls
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === ' ' || event.key === 'PageDown') {
+        event.preventDefault();
+        changeSlide(1);
+      } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+        event.preventDefault();
+        changeSlide(-1);
+      }
+    });
+
+    // Initialize progress bar and slide states
+    updateDeck();
+  </script>
+</body>
+</html>
